@@ -33,6 +33,14 @@ public class PlayerLifeScript : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("EnemyAttack"))
+        {
+            TakeDamage(25);
+        }
+    }
+
     private void TakeDamage(int damage)
     {
         if (playerHealth <= 0 || isInvincible) return;

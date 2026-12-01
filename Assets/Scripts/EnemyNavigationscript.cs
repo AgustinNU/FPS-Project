@@ -8,6 +8,7 @@ public class EnemyNavigationscript : MonoBehaviour
     public Transform target;
     public Animator enemyAnimator;
     public float detectionRadius;
+    public float moveSpeed = 0.4f;
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -28,7 +29,7 @@ public class EnemyNavigationscript : MonoBehaviour
 
         if (distanceToTarget <= detectionRadius)
         {
-            agent.speed = 0.4f;
+            agent.speed = moveSpeed;
             enemyAnimator.SetBool("isWalking", true);
             
         }

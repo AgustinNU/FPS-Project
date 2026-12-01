@@ -214,6 +214,7 @@ MonoBehaviour:
   collider: {fileID: 0}
   canvas: {fileID: 0}
   navMesh: {fileID: 0}
+  gameController: {fileID: 0}
 --- !u!195 &7246875838343276531
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -251,7 +252,8 @@ MonoBehaviour:
   agent: {fileID: 0}
   target: {fileID: 0}
   enemyAnimator: {fileID: 0}
-  detectionRadius: 8.5
+  detectionRadius: 12
+  moveSpeed: 0.7
 --- !u!1 &3391134002845449785
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,7 +705,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866569595934468215, guid: b33bd15b3f4334c498a8bdf7a6bf23bc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.101
+      value: -1.131
       objectReference: {fileID: 0}
     - target: {fileID: 5866569595934468215, guid: b33bd15b3f4334c498a8bdf7a6bf23bc, type: 3}
       propertyPath: m_LocalPosition.z

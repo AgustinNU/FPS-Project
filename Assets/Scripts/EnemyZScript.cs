@@ -1,35 +1,52 @@
-using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
-public class EnemyZ1Script : MonoBehaviour
+public class EnemyZScript : MonoBehaviour
 {
     public TextMeshProUGUI healthText;
     public Image healthBar;
     public int health = 100;
+    private float maxHealth;
     public Animator enemyAnimator;
     public CapsuleCollider  collider;
     public Canvas canvas;
     public NavMeshAgent navMesh;
     private bool isDead = false;
     public GameControllerScript gameController;
+    public Transform player;
+    public float attackRange = 4f;
+    public float attackCooldown = 2f;
+    private float nextAttackTime = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        maxHealth = health;
         enemyAnimator = GetComponentInChildren<Animator>();
         collider = GetComponent<CapsuleCollider>();
         canvas = GetComponentInChildren<Canvas>();
         navMesh = GetComponent<NavMeshAgent>();
         gameController = FindAnyObjectByType<GameControllerScript>();
-    }   
+        player = GameObject.FindGameObjectWithTag("Player").transform;
+
+    }
+   
 
     // Update is called once per frame
     void Update()
     {
+        if (isDead || player == null) return;
 
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+
+        if (distanceToPlayer <= attackRange && Time.time >= nextAttackTime)
+    {
+        enemyAnimator.SetTrigger("Attack");
+        nextAttackTime = Time.time + attackCooldown;
     }
+}
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -38,7 +55,7 @@ public class EnemyZ1Script : MonoBehaviour
             Destroy(collision.gameObject);
             health -= 25;
             healthText.text = health.ToString();
-            healthBar.fillAmount = health / 100f;
+            healthBar.fillAmount = health / maxHealth;
             enemyAnimator.SetTrigger("onHit");
 
             if (isDead)
@@ -50,6 +67,7 @@ public class EnemyZ1Script : MonoBehaviour
             {
                 isDead = true;
                 enemyAnimator.ResetTrigger("onHit");
+                enemyAnimator.ResetTrigger("Attack");
                 navMesh.isStopped = true;
                 canvas.enabled = false;
                 collider.enabled = false;
