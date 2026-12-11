@@ -215,6 +215,9 @@ MonoBehaviour:
   canvas: {fileID: 0}
   navMesh: {fileID: 0}
   gameController: {fileID: 0}
+  player: {fileID: 0}
+  attackRange: 1.8
+  attackCooldown: 2
 --- !u!195 &7246875838343276531
 NavMeshAgent:
   m_ObjectHideFlags: 0

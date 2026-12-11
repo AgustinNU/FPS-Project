@@ -56,12 +56,47 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -706658983441424561, guid: 7754b836ee6db6f41b9cd708a4b62f97, type: 3}
+      propertyPath: m_TagString
+      value: EnemyAttack
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7754b836ee6db6f41b9cd708a4b62f97, type: 3}
       propertyPath: m_Name
-      value: Ch10_nonPBR@Zombie Idle (1)
+      value: EnemyZ1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -706658983441424561, guid: 7754b836ee6db6f41b9cd708a4b62f97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4963939664834313502}
   m_SourcePrefab: {fileID: 100100000, guid: 7754b836ee6db6f41b9cd708a4b62f97, type: 3}
+--- !u!1 &2364941675385065683 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -706658983441424561, guid: 7754b836ee6db6f41b9cd708a4b62f97, type: 3}
+  m_PrefabInstance: {fileID: 6260149212189200284}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &4963939664834313502
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364941675385065683}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.118331954
+  m_Height: 0.67363054
+  m_Direction: 1
+  m_Center: {x: 0.03134201, y: 0.25814697, z: 0.024716891}
