@@ -90,6 +90,7 @@ GameObject:
   - component: {fileID: 5828148435487312795}
   - component: {fileID: 7246875838343276531}
   - component: {fileID: -4245559044084797310}
+  - component: {fileID: 2015441880510454397}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -257,6 +258,23 @@ MonoBehaviour:
   enemyAnimator: {fileID: 0}
   detectionRadius: 12
   moveSpeed: 0.7
+--- !u!114 &2015441880510454397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028570888430116708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79596d1f5c925bd47aadd9936e3e3ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropItemScript
+  clockPrefab: {fileID: 7961742989370118199, guid: ed6be3c23fa66e546bac9ef194b423f2, type: 3}
+  bombPrefab: {fileID: 3965874295408081560, guid: 26311aee2d0493a4f9b3ca776571d91b, type: 3}
+  clockDropChance: 25
+  bombDropChance: 45
+  heightAboveGround: -0.5
 --- !u!1 &3391134002845449785
 GameObject:
   m_ObjectHideFlags: 0

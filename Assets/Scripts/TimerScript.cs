@@ -45,4 +45,13 @@ public class TimerScript : MonoBehaviour
         timerText.text = string.Format("{00:00}:{01:00}", minutes, seconds);
     }
 
+    public void ModifyTime(float secondsToAdd)
+    {
+        timeRemaining += secondsToAdd;
+
+        if (timeRemaining < 0f)
+        {
+            timeRemaining = 0f;
+        }
+    }
 }

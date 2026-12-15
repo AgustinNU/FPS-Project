@@ -73,8 +73,14 @@ public class EnemyZScript : MonoBehaviour
                 collider.enabled = false;
                 enemyAnimator.SetTrigger("Die");
                 gameController.EnemyEliminated();
+                DropItemScript dropSystem = GetComponent<DropItemScript>();
+
+                if (dropSystem != null)
+                {
+                    dropSystem.DropItem();
+                }
+
                 Destroy(gameObject, 4f);
-                
             }
         }
     }
