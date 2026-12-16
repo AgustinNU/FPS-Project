@@ -5,6 +5,7 @@ public class MenuControllerScript : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "Playground";
     [SerializeField] private GameObject optionsPanel;
+    [SerializeField] private GameObject recordsPanel;
 
     private void Start()
     {
@@ -17,6 +18,11 @@ public class MenuControllerScript : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SceneManager.LoadScene(gameSceneName);
+    }
+    public void Records()
+    {
+        if (recordsPanel != null)
+            recordsPanel.SetActive(!recordsPanel.activeSelf);
     }
 
     public void Options()

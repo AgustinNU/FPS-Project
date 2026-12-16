@@ -12,6 +12,7 @@ public class GameControllerScript : MonoBehaviour
     public int totalEnemies = 0;
     public GameObject winPanel;
     public GameObject gameOverPanel;
+    private float elapsedTime = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,7 +26,7 @@ public class GameControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        elapsedTime += Time.deltaTime;
     }
 
     private void UpdateUI()
@@ -40,6 +41,7 @@ public class GameControllerScript : MonoBehaviour
 
         if (enemyCount >= totalEnemies)
         {
+            TimeRecordScript.SaveNewTime(elapsedTime);
             WinGame();
         }
     }

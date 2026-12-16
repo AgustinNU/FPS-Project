@@ -25,6 +25,8 @@ namespace StarterAssets
 		public GameObject projectilePrefab;
 		public Transform projectileSpawnPoint;
 		public float projectileSpeed = 70f;
+        public AudioSource sfxSource;
+        public AudioClip shootSound;
 
 
 
@@ -55,6 +57,7 @@ namespace StarterAssets
 
 		public void OnShoot(InputValue value)
         {
+            if (Time.timeScale == 0f) return;
             if (value.isPressed)
             {
                 Debug.Log("Shoot");
@@ -67,7 +70,12 @@ namespace StarterAssets
         {
             Debug.Log("Shoot is real");
 
-			GameObject newProjectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, transform.rotation);
+            if (sfxSource != null && shootSound != null)
+            {
+                sfxSource.PlayOneShot(shootSound);
+            }
+
+            GameObject newProjectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, transform.rotation);
 			newProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.up * projectileSpeed, ForceMode.Impulse);
 			Destroy(newProjectile, 5f);
         }

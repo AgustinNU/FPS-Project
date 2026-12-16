@@ -11,18 +11,11 @@ public class PlayerLifeScript : MonoBehaviour
     public GameControllerScript gameController;
     private bool isInvincible = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         gameController = FindAnyObjectByType<GameControllerScript>();
 
         PlayerUpdateUI();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
