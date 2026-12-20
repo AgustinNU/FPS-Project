@@ -66,11 +66,17 @@ public class EnemyZScript : MonoBehaviour
             if (health <= 0)
             {
                 isDead = true;
+                gameObject.tag = "Untagged";
                 enemyAnimator.ResetTrigger("onHit");
                 enemyAnimator.ResetTrigger("Attack");
                 navMesh.isStopped = true;
                 canvas.enabled = false;
-                collider.enabled = false;
+
+                foreach (Collider col in GetComponentsInChildren<Collider>())
+                {
+                    col.enabled = false;
+                }
+
                 enemyAnimator.SetTrigger("Die");
                 gameController.EnemyEliminated();
                 DropItemScript dropSystem = GetComponent<DropItemScript>();

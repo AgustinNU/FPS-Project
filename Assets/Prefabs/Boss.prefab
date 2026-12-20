@@ -274,7 +274,7 @@ MonoBehaviour:
   bombPrefab: {fileID: 3965874295408081560, guid: 26311aee2d0493a4f9b3ca776571d91b, type: 3}
   clockDropChance: 25
   bombDropChance: 45
-  heightAboveGround: -0.5
+  heightAboveGround: 0.5
 --- !u!1 &3391134002845449785
 GameObject:
   m_ObjectHideFlags: 0

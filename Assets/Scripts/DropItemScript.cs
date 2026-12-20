@@ -13,7 +13,7 @@ public class DropItemScript : MonoBehaviour
     //[Range(0f, 100f)] public float healthDropChance = 15f;
 
     [Header("Drop Position Configuration")]
-    public float heightAboveGround = -0.5f;
+    public float heightAboveGround = 0.5f;
 
     public void DropItem()
     {
